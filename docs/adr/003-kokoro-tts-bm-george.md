@@ -124,6 +124,8 @@ Accepted tradeoff: ~300 MB model files (quantized ~80 MB available if size matte
 
 ## Related Documents
 
+- [ADR-011](011-optional-elevenlabs-tts.md) — optional ElevenLabs backend with Kokoro fallback
+
 - [ADR-001: Voice transport layer](001-voice-transport-layer.md)
 - [ADR-002: Upstream integration boundaries](002-upstream-integration-boundaries.md)
 - [Code conventions](../specs/standards/code-conventions.md)

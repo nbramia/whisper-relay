@@ -18,7 +18,7 @@ Details live in ADRs — do not duplicate here.
 
 - **Transport layer** → [ADR-001](docs/adr/001-voice-transport-layer.md)
 - **linux-whisper + LifeOS integration** → [ADR-002](docs/adr/002-upstream-integration-boundaries.md)
-- **TTS** → [ADR-003](docs/adr/003-kokoro-tts-bm-george.md)
+- **TTS** → [ADR-003](docs/adr/003-kokoro-tts-bm-george.md); optional ElevenLabs backend → [ADR-011](docs/adr/011-optional-elevenlabs-tts.md)
 - **Third backend (Hermes) + context capabilities** → [ADR-006](docs/adr/006-hermes-third-text-backend.md)
 - **Turn cancellation** → [ADR-007](docs/adr/007-explicit-turn-cancellation.md)
 - **Turn lifetime (detached from the client connection)** → [ADR-010](docs/adr/010-server-owned-voice-turns.md)
