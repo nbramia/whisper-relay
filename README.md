@@ -102,7 +102,7 @@ uvicorn voice_gateway.main:app --host 127.0.0.1 --port "${VOICE_GATEWAY_PORT:-97
 
 Legacy direct hits to whisper-relay `GET /` redirect (301) to `{LIFEOS_BASE_URL}/chat`.
 
-For CI or local dev without Kokoro models, set `TTS_BACKEND=null` in `.env`.
+For CI or local dev without Kokoro models, set `TTS_BACKEND=null` in `.env`. `TTS_BACKEND=elevenlabs` speaks in an ElevenLabs voice instead, sending the spoken text to ElevenLabs and falling back to Kokoro on any failure ([ADR-011](docs/adr/011-optional-elevenlabs-tts.md)).
 
 ### LifeOS integration
 

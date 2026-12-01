@@ -173,6 +173,13 @@ class Settings(BaseSettings):
     kokoro_lang: str = Field(default="en-gb", alias="KOKORO_LANG")
     kokoro_speed: float = Field(default=1.0, alias="KOKORO_SPEED")
 
+    # ElevenLabs (TTS_BACKEND=elevenlabs) is opt-in: spoken text leaves the
+    # machine. Kokoro stays loaded as the fallback for any failed request.
+    elevenlabs_api_key: str | None = Field(default=None, alias="ELEVENLABS_API_KEY", repr=False)
+    elevenlabs_voice_id: str | None = Field(default=None, alias="ELEVENLABS_VOICE_ID")
+    elevenlabs_model_id: str = Field(default="eleven_flash_v2_5", alias="ELEVENLABS_MODEL_ID")
+    elevenlabs_timeout_s: float = Field(default=15.0, alias="ELEVENLABS_TIMEOUT_S")
+
     turn_retention_hours: int = Field(default=24, alias="TURN_RETENTION_HOURS")
 
     # Per-tenant backend targets for a process serving more than one person (#40).
