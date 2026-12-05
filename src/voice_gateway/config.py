@@ -150,6 +150,10 @@ class Settings(BaseSettings):
     max_audio_duration_s: float = Field(default=120.0, alias="VOICE_GATEWAY_MAX_AUDIO_DURATION_S")
     decode_timeout_s: float = Field(default=30.0, alias="VOICE_GATEWAY_DECODE_TIMEOUT_S")
     stt_timeout_s: float = Field(default=120.0, alias="VOICE_GATEWAY_STT_TIMEOUT_S")
+    # Load the STT model at startup (default). False loads it on the first turn
+    # instead, so an instance that is rarely used holds no GPU at rest; pair it
+    # with an idle unload in its LINUX_WHISPER_CONFIG.
+    stt_warmup: bool = Field(default=True, alias="VOICE_GATEWAY_STT_WARMUP")
     raw_stt_token: str | None = Field(default=None, alias="VOICE_GATEWAY_RAW_STT_TOKEN")
 
     @field_validator("raw_stt_token")

@@ -94,7 +94,9 @@ class LinuxWhisperSTTAdapter:
         self._polish = None
         self._config = None
         self._lock = asyncio.Lock()
-        self._is_ready = False
+        # Without a startup warmup the engine loads on the first turn, so the
+        # instance can serve one before anything is loaded.
+        self._is_ready = not settings.stt_warmup
 
     @property
     def is_ready(self) -> bool:
@@ -269,6 +271,9 @@ class LinuxWhisperSTTAdapter:
         self._is_ready = True
 
     async def warmup(self) -> None:
+        if not self._settings.stt_warmup:
+            logger.info("STT warmup disabled; the engine loads on the first turn")
+            return
         async with self._lock:
             self._is_ready = False
             await self._wait_for_blocking_operation(self._warmup_sync)

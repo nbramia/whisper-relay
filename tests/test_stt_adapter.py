@@ -36,6 +36,34 @@ def test_warmup_starts_and_resets_engine_without_inference(tmp_settings):
     assert adapter.is_ready is True
 
 
+def test_disabled_warmup_loads_nothing_and_reports_ready(tmp_path, monkeypatch):
+    from voice_gateway.config import Settings
+
+    settings = Settings(
+        data_dir=tmp_path,
+        tts_backend="null",
+        lifeos_base_url="http://testserver",
+        stt_warmup=False,
+    )
+    adapter = LinuxWhisperSTTAdapter(settings)
+    loads = MagicMock()
+    monkeypatch.setattr(adapter, "_ensure_loaded", loads)
+
+    asyncio.run(adapter.warmup())
+
+    loads.assert_not_called()
+    assert adapter._engine is None
+    assert adapter.is_ready is True  # it can serve a turn by loading then
+
+
+def test_warmup_setting_reads_environment(tmp_path, monkeypatch):
+    from voice_gateway.config import Settings
+
+    monkeypatch.setenv("VOICE_GATEWAY_STT_WARMUP", "false")
+    settings = Settings(data_dir=tmp_path, tts_backend="null", lifeos_base_url="http://x")
+    assert settings.stt_warmup is False
+
+
 def test_detailed_transcription_keeps_raw_before_optional_polish(tmp_settings):
     adapter = _adapter(tmp_settings)
     engine = MagicMock()
