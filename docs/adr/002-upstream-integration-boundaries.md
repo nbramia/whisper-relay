@@ -163,7 +163,8 @@ src/voice_gateway/adapters/
 |----------|---------|---------|
 | `VOICE_GATEWAY_PORT` | `9788` | Bind port ([ADR-005](005-lifeos-owned-chat-client.md)) |
 | `LIFEOS_BASE_URL` | `http://127.0.0.1:8000` | LifeOS HTTP client target |
-| `LINUX_WHISPER_CONFIG` | `~/.config/linux-whisper/config.yaml` | Shared with desktop app |
+| `LINUX_WHISPER_CONFIG` | `~/.config/linux-whisper/config.yaml` | The desktop app's file by default. Give a relay its own file when it should differ, for example to unload the GPU worker when idle (`stt.gpu_idle_unload_s`) while the desktop app never does |
+| `VOICE_GATEWAY_STT_WARMUP` | `true` | `false` loads the STT model on the first turn instead of at startup |
 | `FFMPEG_BIN` | `ffmpeg` | Audio normalization |
 
 TTS env vars: [ADR-003](003-kokoro-tts-bm-george.md).
